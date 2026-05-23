@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Form & Testing Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="stars-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="pulse-dot"></span>
+                <h1>VALIDATOR<span>.IO</span></h1>
+                <span class="badge">TEST LAB</span>
+            </div>
+            <p class="subtitle">Online Registration Form & Interactive Testing Suite</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+
+            <!-- Left Panel: Live Registration Form -->
+            <section class="panel glass-panel" id="form-panel">
+                <div class="panel-header">
+                    <div class="header-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <h2>Registration Portal</h2>
+                    </div>
+                    <span class="status-indicator live" id="form-status">LIVE FORM</span>
+                </div>
+
+                <form id="registration-form" novalidate>
+                    <!-- Full Name -->
+                    <div class="input-group" id="group-fullname">
+                        <label for="fullname">Full Name <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="text" id="fullname" name="fullname" placeholder="Enter full name" required
+                                autocomplete="off">
+                            <span class="validation-icon"></span>
+                        </div>
+                        <div class="validation-message" id="error-fullname">Full Name is required (minimum 3 characters,
+                            alphabets only).</div>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="input-group" id="group-email">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="email" id="email" name="email" placeholder="example@gmail.com" required
+                                autocomplete="off">
+                            <span class="validation-icon"></span>
+                        </div>
+                        <div class="validation-message" id="error-email">Please enter a valid email address (e.g.
+                            user@domain.com).</div>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="input-group" id="group-mobile">
+                        <label for="mobile">Mobile Number <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="tel" id="mobile" name="mobile" placeholder="9876543210" required
+                                autocomplete="off">
+                            <span class="validation-icon"></span>
+                        </div>
+                        <div class="validation-message" id="error-mobile">Must be a valid 10-digit mobile number
+                            starting with 6-9.</div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="input-group" id="group-password">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" name="password" placeholder="••••••••••••" required
+                                autocomplete="off">
+                            <button type="button" class="btn-toggle-password" tabindex="-1">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                            <span class="validation-icon"></span>
+                        </div>
+
+                        <!-- Password Strength Gauge -->
+                        <div class="password-strength-container">
+                            <div class="strength-meter">
+                                <div class="strength-bar" id="strength-bar"></div>
+                            </div>
+                            <span class="strength-text" id="strength-text">Password Strength</span>
+                        </div>
+
+                        <!-- Password Requirements Checklist -->
+                        <ul class="requirements-checklist" id="password-checklist">
+                            <li data-requirement="length" class="requirement">
+                                <span class="bullet"></span> At least 8 characters
+                            </li>
+                            <li data-requirement="case" class="requirement">
+                                <span class="bullet"></span> Uppercase & lowercase letters
+                            </li>
+                            <li data-requirement="number" class="requirement">
+                                <span class="bullet"></span> At least one number
+                            </li>
+                            <li data-requirement="special" class="requirement">
+                                <span class="bullet"></span> One special character (@, $, !, %, etc.)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="input-group" id="group-confirm">
+                        <label for="confirm-password">Confirm Password <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="password" id="confirm-password" name="confirm-password"
+                                placeholder="••••••••••••" required autocomplete="off">
+                            <span class="validation-icon"></span>
+                        </div>
+                        <div class="validation-message" id="error-confirm">Passwords must match exactly.</div>
+                    </div>
+
+                    <!-- Submit and Clear Controls -->
+                    <div class="form-actions">
+                        <button type="button" id="btn-clear" class="btn btn-secondary">
+                            Clear Form
+                        </button>
+                        <button type="submit" id="btn-submit" class="btn btn-primary">
+                            <span>Register Account</span>
+                            <svg class="icon btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Panel: Interactive Dashboard / Testing Suite -->
+            <section class="panel glass-panel" id="dashboard-panel">
+                <div class="panel-header">
+                    <div class="header-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="9" y1="3" x2="9" y2="21"></line>
+                            <line x1="15" y1="3" x2="15" y2="21"></line>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="3" y1="15" x2="21" y2="15"></line>
+                        </svg>
+                        <h2>Testing & Validation Suite</h2>
+                    </div>
+
+                    <!-- Dashboard Tabs -->
+                    <div class="dashboard-tabs">
+                        <button class="tab-btn active" data-tab="test-runner">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Runner
+                        </button>
+                        <button class="tab-btn" data-tab="rules-engine">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            Rules Engine
+                        </button>
+                        <button class="tab-btn" data-tab="playground">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                                </path>
+                            </svg>
+                            Playground
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab 1 Contents: Test Suite Runner -->
+                <div class="tab-content active" id="tab-test-runner">
+                    <!-- Metrics Row -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-card">
+                            <span class="metric-label">Total Cases</span>
+                            <span class="metric-val" id="metric-total">12</span>
+                        </div>
+                        <div class="metric-card glass-card success">
+                            <span class="metric-label">Passed</span>
+                            <span class="metric-val" id="metric-passed">0</span>
+                        </div>
+                        <div class="metric-card glass-card danger">
+                            <span class="metric-label">Failed</span>
+                            <span class="metric-val" id="metric-failed">0</span>
+                        </div>
+                        <div class="metric-card glass-card info">
+                            <span class="metric-label">Success Rate</span>
+                            <span class="metric-val" id="metric-rate">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Runner Controls -->
+                    <div class="runner-controls-bar glass-card">
+                        <div class="runner-info">
+                            <span class="runner-status-text" id="runner-status">Ready to run tests</span>
+                            <div class="runner-progress-track">
+                                <div class="runner-progress-fill" id="runner-progress" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="runner-buttons">
+                            <button id="btn-run-tests" class="btn btn-action btn-success">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    class="run-icon">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                Run All Tests
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Developer Logs Console -->
+                    <div class="terminal-container glass-card">
+                        <div class="terminal-header">
+                            <div class="window-controls">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">bash - testing_engine.sh</span>
+                            <button id="btn-clear-logs" class="btn-clear-terminal" title="Clear Terminal Logs">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="terminal-body" id="terminal-logs">
+                            <div class="log-line system">$ ./run_validation_suite.sh --verbose</div>
+                            <div class="log-line system">Initializing registration validation test harnesses...</div>
+                            <div class="log-line system">Waiting for execution trigger. Click 'Run All Tests' above.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2 Contents: Live Rules Engine Schema -->
+                <div class="tab-content" id="tab-rules-engine">
+                    <div class="info-banner glass-card">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <p>Watch how validators evaluate in real-time as you fill out the registration form. Active
+                            matching components light up.</p>
+                    </div>
+
+                    <div class="rules-list">
+                        <!-- Name Rule -->
+                        <div class="rule-card glass-card" id="rule-fullname-card">
+                            <div class="rule-header">
+                                <h3>Full Name Constraint</h3>
+                                <span class="rule-badge" id="rule-fullname-badge">Inactive</span>
+                            </div>
+                            <div class="rule-details">
+                                <div class="rule-spec">
+                                    <span class="spec-label">Condition:</span>
+                                    <code>required &amp;&amp; Length &ge; 3 &amp;&amp; Letters Only</code>
+                                </div>
+                                <div class="regex-display">
+                                    <span class="regex-label">Regex:</span>
+                                    <code class="regex-code">/^[a-zA-Z\s]{3,}$/</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Rule -->
+                        <div class="rule-card glass-card" id="rule-email-card">
+                            <div class="rule-header">
+                                <h3>Email Format Checker</h3>
+                                <span class="rule-badge" id="rule-email-badge">Inactive</span>
+                            </div>
+                            <div class="rule-details">
+                                <div class="rule-spec">
+                                    <span class="spec-label">Condition:</span>
+                                    <code>required &amp;&amp; Must match standard RFC email pattern</code>
+                                </div>
+                                <div class="regex-display">
+                                    <span class="regex-label">Regex:</span>
+                                    <code class="regex-code"
+                                        id="regex-email-code">/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/</code>
+                                </div>
+                                <div class="regex-visualizer">
+                                    <span class="regex-part" data-part="local">local-part</span>
+                                    <span class="regex-divider">@</span>
+                                    <span class="regex-part" data-part="domain">domain</span>
+                                    <span class="regex-divider">.</span>
+                                    <span class="regex-part" data-part="tld">tld</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Rule -->
+                        <div class="rule-card glass-card" id="rule-mobile-card">
+                            <div class="rule-header">
+                                <h3>Mobile Format Checker</h3>
+                                <span class="rule-badge" id="rule-mobile-badge">Inactive</span>
+                            </div>
+                            <div class="rule-details">
+                                <div class="rule-spec">
+                                    <span class="spec-label">Condition:</span>
+                                    <code>required &amp;&amp; Exactly 10 digits &amp;&amp; Starts with 6, 7, 8, or 9</code>
+                                </div>
+                                <div class="regex-display">
+                                    <span class="regex-label">Regex:</span>
+                                    <code class="regex-code">/^[6-9]\d{9}$/</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Rule -->
+                        <div class="rule-card glass-card" id="rule-password-card">
+                            <div class="rule-header">
+                                <h3>Password Validation Policy</h3>
+                                <span class="rule-badge" id="rule-password-badge">Inactive</span>
+                            </div>
+                            <div class="rule-details">
+                                <div class="rule-spec">
+                                    <span class="spec-label">Condition:</span>
+                                    <code>required &amp;&amp; Length &ge; 8 &amp;&amp; Complexity Rules</code>
+                                </div>
+                                <div class="regex-grid">
+                                    <div class="regex-subrow">
+                                        <code>(?=.*[a-z])</code>
+                                        <span>Contains lowercase letter</span>
+                                    </div>
+                                    <div class="regex-subrow">
+                                        <code>(?=.*[A-Z])</code>
+                                        <span>Contains uppercase letter</span>
+                                    </div>
+                                    <div class="regex-subrow">
+                                        <code>(?=.*\d)</code>
+                                        <span>Contains digit</span>
+                                    </div>
+                                    <div class="regex-subrow">
+                                        <code>(?=.*[@$!%*?&amp;])</code>
+                                        <span>Contains special character</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3 Contents: Sandbox Playground -->
+                <div class="tab-content" id="tab-playground">
+                    <div class="playground-layout glass-card">
+                        <h3>Sandbox Testing Playground</h3>
+                        <p class="description">Compile, evaluate, and trace input validation constraints. Choose a
+                            validation rule set and input arbitrary strings to observe live parsing states.</p>
+
+                        <div class="playground-controls">
+                            <div class="control-group">
+                                <label for="playground-validator-select">Select Rule Engine Mode</label>
+                                <select id="playground-validator-select">
+                                    <option value="email">Email format checker</option>
+                                    <option value="mobile">Mobile format checker</option>
+                                    <option value="fullname">Name validator</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="playground-input">Test Value</label>
+                                <div class="playground-input-wrapper">
+                                    <input type="text" id="playground-input" placeholder="Enter test string here..."
+                                        autocomplete="off">
+                                    <button id="btn-playground-test" class="btn btn-action btn-info">Test Input</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Playground Results Display -->
+                        <div class="playground-results-container" id="playground-result-box">
+                            <div class="result-header">
+                                <span class="status-indicator" id="playground-status-badge">Awaiting Input</span>
+                                <h4>Evaluation Report</h4>
+                            </div>
+                            <div class="result-body">
+                                <div class="report-item">
+                                    <span class="report-label">Pattern Evaluated:</span>
+                                    <code id="playground-pattern-code">N/A</code>
+                                </div>
+                                <div class="report-item">
+                                    <span class="report-label">Characters Scanned:</span>
+                                    <span id="playground-char-count">0</span>
+                                </div>
+                                <div class="report-item-detailed">
+                                    <span class="report-label">Validation Log Trace:</span>
+                                    <pre class="trace-output"
+                                        id="playground-trace-log">Select a rule engine and write something above to run validation trace.</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Subtle Footer -->
+        <footer class="app-footer">
+            <p>Antigravity Form Validation Lab &copy; 2026. Premium Interactive Engineering Environment.</p>
+        </footer>
+    </div>
+
+    <!-- Registration Confirmed Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-card glass-card">
+            <div class="modal-success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2>Registration Successful!</h2>
+            <p>All inputs have passed local sanitization and core schema validations with zero assertion errors.</p>
+            <div class="modal-data-dump">
+                <h4>Transmitted Form Payload:</h4>
+                <pre id="modal-json-payload">{}</pre>
+            </div>
+            <button class="btn btn-primary" id="btn-close-modal">Dismiss &amp; Reset</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
